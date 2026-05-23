@@ -1,0 +1,72 @@
+-- CREATE DATABASE IF NOT EXISTS crowdfunding_db;
+-- USE crowdfunding_db;
+
+-- CREATE TABLE users (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     username VARCHAR(100) NOT NULL UNIQUE,
+--     email VARCHAR(100) NOT NULL UNIQUE,
+--     password VARCHAR(255) NOT NULL,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- CREATE TABLE admins (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     username VARCHAR(100) NOT NULL UNIQUE,
+--     email VARCHAR(100) NOT NULL UNIQUE,
+--     password VARCHAR(255) NOT NULL,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- CREATE TABLE campaigns (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     user_id INT NOT NULL,
+--     title VARCHAR(200) NOT NULL,
+--     description TEXT NOT NULL,
+--     target_amount DECIMAL(10,2) NOT NULL,
+--     image_path VARCHAR(255) NOT NULL,
+--     status ENUM('pending','approved','rejected') DEFAULT 'pending',
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+-- );
+-- -- ক্যাটাগরি টেবিল তৈরি
+-- CREATE TABLE categories (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     name VARCHAR(100) NOT NULL UNIQUE,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- -- ডিফল্ট ক্যাটাগরি যোগ করুন
+-- INSERT INTO categories (name) VALUES 
+-- ('Medical'),
+-- ('Education'),
+-- ('Disaster Relief'),
+-- ('Animal Welfare'),
+-- ('Community Development'),
+-- ('Arts & Culture'),
+-- ('Sports'),
+-- ('Technology');
+
+-- -- campaigns টেবিলে category_id কলাম যোগ করুন
+-- ALTER TABLE campaigns ADD COLUMN category_id INT AFTER user_id;
+-- ALTER TABLE campaigns ADD FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL;
+-- Categories টেবিল
+-- CREATE TABLE categories (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     name VARCHAR(100) NOT NULL UNIQUE,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- -- কিছু ডিফল্ট ক্যাটাগরি যোগ করুন
+-- INSERT INTO categories (name) VALUES 
+-- ('Medical'),
+-- ('Education'),
+-- ('Disaster Relief'),
+-- ('Animal Welfare'),
+-- ('Community Development'),
+-- ('Arts & Culture'),
+-- ('Sports'),
+-- ('Technology');
+
+-- -- campaigns টেবিলে category_id যোগ করুন
+-- ALTER TABLE campaigns ADD COLUMN category_id INT AFTER user_id;
+-- ALTER TABLE campaigns ADD FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL;
